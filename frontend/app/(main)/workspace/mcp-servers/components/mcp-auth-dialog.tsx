@@ -141,7 +141,7 @@ export function McpAuthDialog({ instance, template, open, onOpenChange, onAuthen
                 size="2"
                 value={apiToken}
                 onChange={(e) => setApiToken(e.target.value)}
-                placeholder={authHint?.placeholder ?? undefined}
+                placeholder={template?.urlEditable ? undefined : (authHint?.placeholder ?? undefined)}
                 autoFocus
               />
               {authHint?.helpText && (

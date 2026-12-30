@@ -283,7 +283,7 @@ Each query should list your `type_id` with the capability it matched. If a job s
 | `supports_dcr` | A hint for the admin form until its live probe answers. Discovery decides whether an OAuth app is really needed. |
 | `client_secret_prefix` | The fixed start of the provider's client secrets, for the form's warning. |
 | `documentation_url` | A link shown in the setup and sign-in dialogs. |
-| `auth_hint` | `label`, `placeholder` and `help_text` for the API token field. The UI doesn't show it for OAuth sign-in. |
+| `auth_hint` | `label`, `placeholder` and `help_text` for the API token field. With `url_editable=True`, the setup form uses the placeholder and help text for the server URL and leaves the token placeholder blank. |
 | `tags` | Words catalog search matches. |
 | `category` | The one `MCPCategory` the catalog lists it under, so people can browse by kind of tool. |
 | `capabilities` | What people get done with it, in their own words: two to four short jobs such as "Schedule meetings" or "Manage support tickets", capitalized, no full stop, 60 characters at most. Search ranks by them (`catalog.py`) and the catalog shows them, so write the job someone would type, not the API's name for it. |

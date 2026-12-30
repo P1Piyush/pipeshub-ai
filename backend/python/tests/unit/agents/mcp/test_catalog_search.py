@@ -51,6 +51,7 @@ class TestRanking:
             ("enrich company", "clay", "Enrich company and contact data"),
             ("review inbox replies", "smartlead", "Review inbox replies and analytics"),
             ("log notes", "attio", "Log notes and follow-up tasks"),
+            ("search sheets", "smartsheet", "Search sheets and workspaces"),
         ],
     )
     def test_a_job_finds_the_server_that_does_it_and_says_why(

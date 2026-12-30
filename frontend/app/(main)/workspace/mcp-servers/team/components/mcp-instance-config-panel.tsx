@@ -598,7 +598,9 @@ export function McpInstanceConfigPanel({
         : t('workspace.mcpServers.configPanel.createTitle');
 
   const apiTokenLabel = resolvedTemplate?.authHint?.label || t('workspace.mcpServers.form.apiToken');
-  const apiTokenPlaceholder = resolvedTemplate?.authHint?.placeholder ?? undefined;
+  const placeholder = resolvedTemplate?.authHint?.placeholder ?? undefined;
+  const apiTokenPlaceholder = urlEditable ? undefined : placeholder;
+  const urlPlaceholder = urlEditable ? (placeholder ?? 'https://your-company.okta.com/mcp') : 'https://example.com/mcp';
   const credentialsPlaceholder = mode === 'edit' ? t('form.leaveBlankToKeep') : undefined;
 
   const showFooter = mode === 'create' || !isReadOnly;
@@ -833,7 +835,7 @@ export function McpInstanceConfigPanel({
               setUrl(e.target.value);
               formErrors.clearServerError('url');
             }}
-            placeholder={urlEditable ? 'https://your-company.okta.com/mcp' : 'https://example.com/mcp'}
+            placeholder={urlPlaceholder}
           />
           {urlEditable && resolvedTemplate?.authHint?.helpText && (
             <Text size="1" style={{ color: 'var(--gray-11)' }}>

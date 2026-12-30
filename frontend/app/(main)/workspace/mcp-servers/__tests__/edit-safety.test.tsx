@@ -251,6 +251,23 @@ describe('McpInstanceConfigPanel asks before an edit removes sign-ins', () => {
   });
 });
 
+describe('McpInstanceConfigPanel editable URL', () => {
+  it('shows the regional URL as an example and waits for the admin to enter it', () => {
+    const regional = template({
+      typeId: 'smartsheet',
+      displayName: 'Smartsheet',
+      urlEditable: true,
+      authHint: { label: 'Smartsheet API access token', placeholder: 'https://mcp.smartsheet.com' },
+    });
+    renderPanel({ mode: 'create', prefillTemplate: regional, templates: [regional] });
+
+    const url = screen.getByPlaceholderText('https://mcp.smartsheet.com') as HTMLInputElement;
+    expect(url.value).toBe('');
+    fireEvent.change(url, { target: { value: 'https://mcp.smartsheet.eu' } });
+    expect(url.value).toBe('https://mcp.smartsheet.eu');
+  });
+});
+
 describe('McpInstanceConfigPanel local command', () => {
   it('saves with only a command', async () => {
     renderPanel({ mode: 'create' });

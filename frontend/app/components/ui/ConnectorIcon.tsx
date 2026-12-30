@@ -119,6 +119,7 @@ export type ConnectorType =
   | 'canva'
   | 'instantly'
   | 'smartlead'
+  | 'smartsheet'
   | 'apollo'
   | 'zapmail'
   | 'clay'
@@ -246,6 +247,7 @@ export const CONNECTOR_ICONS: Record<ConnectorType, { svg: string | null; fallba
   'canva': { svg: svg('canva'), fallback: 'palette' },
   'instantly': { svg: svg('instantly'), fallback: 'mail' },
   'smartlead': { svg: `${CONNECTOR_ICONS_BASE_PATH}/smartlead.png`, fallback: 'mail' },
+  'smartsheet': { svg: svg('smartsheet'), fallback: 'table_chart', needDarkModeInvert: true },
   'apollo': { svg: svg('apollo'), fallback: 'search' },
   'zapmail': { svg: svg('zapmail'), fallback: 'mail', needDarkModeInvert: true },
   'clay': { svg: `${CONNECTOR_ICONS_BASE_PATH}/clay.png`, fallback: 'hub' },
@@ -335,6 +337,7 @@ const FUZZY_MATCH_RULES: Array<[string, ConnectorType, boolean?]> = [
   ['instantly', 'instantly', true],
   ['apollo', 'apollo', true],
   ['attio', 'attio', true],
+  ['smartsheet', 'smartsheet', true],
   ['zapmail', 'zapmail', true],
   // Broad fallbacks (last — only match if nothing specific matched)
   // Google toolset slugs are bare (`docs`, `sheets`); check them before the `google` catch-all.

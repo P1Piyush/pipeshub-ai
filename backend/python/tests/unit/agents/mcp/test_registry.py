@@ -115,6 +115,7 @@ class TestMCPRegistry:
         assert "canva" in type_ids
         assert "instantly" in type_ids
         assert "smartlead" in type_ids
+        assert "smartsheet" in type_ids
         assert "apollo" in type_ids
         assert "zapmail" in type_ids
         assert "clay" in type_ids
@@ -212,6 +213,33 @@ class TestMCPRegistry:
         assert instantly.default_scopes == []
         assert instantly.icon == "/icons/connectors/instantly.svg"
         assert instantly.documentation_url == "https://developer.instantly.ai/mcp/introduction"
+
+    def test_smartsheet_catalog_entry(self) -> None:
+        registry = MCPRegistry()
+        registry.auto_discover_templates()
+        smartsheet = registry.get_template("smartsheet")
+
+        assert smartsheet is not None
+        assert smartsheet.transport == MCPTransport.STREAMABLE_HTTP
+        assert smartsheet.default_url is None
+        assert smartsheet.url_editable is True
+        assert smartsheet.default_auth_mode == MCPAuthMode.OAUTH
+        assert smartsheet.supported_auth_modes == [
+            MCPAuthMode.OAUTH,
+            MCPAuthMode.API_TOKEN,
+        ]
+        assert smartsheet.supports_dcr is False
+        assert smartsheet.require_oauth_client is True
+        assert smartsheet.authorization_url is None
+        assert smartsheet.token_url is None
+        assert smartsheet.default_scopes == []
+        assert smartsheet.icon == "/icons/connectors/smartsheet.svg"
+        assert smartsheet.auth_hint is not None
+        assert smartsheet.auth_hint.placeholder == "https://mcp.smartsheet.com"
+        for region in ("com", "eu", "au"):
+            assert f"https://mcp.smartsheet.{region}" in (
+                smartsheet.auth_hint.help_text or ""
+            )
 
     def test_smartlead_catalog_entry(self) -> None:
         registry = MCPRegistry()
